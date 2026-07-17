@@ -1,0 +1,29 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - 'main'
+      - 'feature/**'
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  lint-sql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static SQL checks (no Docker needed)
+        run: |
+          python3 tests/lint_sql.py tests/sql
+          python3 tests/lint_sql.py tests/fixtures
+
+  smoke-test:
+    runs-on: ubuntu-latest
+    needs: lint-sql
+    steps:
+      - uses: actions/checkout@v4
+      # ubuntu-latest runners already ship Docker + the Compose plugin
+      - name: Run end-to-end Data Vault smoke test
+        run: bash tests/smoke_test.sh

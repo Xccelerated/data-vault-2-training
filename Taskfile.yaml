@@ -1,0 +1,58 @@
+version: '3'
+
+env:
+  IMAGE: webshop:latest
+  POSTGRES_IMAGE: debezium/postgres:15
+
+
+tasks:
+
+######################
+
+#### WEBSHOP ####
+  get/webshop:
+    status:
+      - ls webshop/
+    cmds:
+      - |
+        mkdir webshop/ && cd webshop/
+        git init
+        git remote add -f webshop git@github.com:Xccelerated/webshop.git || true
+        git config core.sparseCheckout true
+        git sparse-checkout set simulator/
+        git pull webshop main
+        git config core.sparseCheckout false
+
+
+  build/webshop:
+    deps:
+      - get/webshop
+    cmds:
+      - DOCKER_DEFAULT_PLATFORM=linux/amd64 docker build -t {{.IMAGE}} webshop/simulator # may need to enable Rosetta on Docker
+
+
+  deploy:
+    cmds:
+      - docker compose up -d
+
+  destroy:
+    cmds:
+      - docker compose down
+      - docker volume rm data-vault-2-training_client1 || true
+
+  redeploy:
+    cmds:
+      - task: destroy
+      - task: deploy
+
+#### TESTS ####
+  lint:
+    cmds:
+      - python3 tests/lint_sql.py tests/sql
+      - python3 tests/lint_sql.py tests/fixtures
+
+  test:
+    deps:
+      - lint
+    cmds:
+      - bash tests/smoke_test.sh

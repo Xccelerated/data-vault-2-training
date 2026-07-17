@@ -1,0 +1,11 @@
+version: '3.9'
+services:
+  database:
+    image: postgres:latest
+    container_name: database
+    environment:
+      - POSTGRES_USER=webshop
+      - POSTGRES_PASSWORD=webshop
+      - POSTGRES_DB=webshop
+    ports:
+      - 5432:5432

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Helvetica, Arial, sans-serif">
+  <style>
+    .hub { stroke: #2c662d; stroke-width: 2; fill: #dff0d8; }
+    .link { stroke: #8a6d3b; stroke-width: 2; fill: #fcf2d8; }
+    .sat { stroke: #31708f; stroke-width: 2; fill: #d9edf7; }
+    .title { font-size: 14px; font-weight: bold; fill: #222; text-anchor: middle; }
+    .sub { font-size: 10.5px; fill: #333; text-anchor: middle; }
+    .edge { stroke: #555; stroke-width: 2; }
+  </style>
+
+  <!-- hub_customer -->
+  <rect x="40" y="150" width="170" height="70" rx="6" class="hub"/>
+  <text x="125" y="175" class="title">hub_customer</text>
+  <text x="125" y="192" class="sub">customer_hash_key</text>
+  <text x="125" y="206" class="sub">customer_bk (email)</text>
+
+  <!-- sat_customer -->
+  <rect x="40" y="30" width="170" height="80" rx="6" class="sat"/>
+  <text x="125" y="52" class="title">sat_customer</text>
+  <text x="125" y="70" class="sub">customer_hash_key, load_date</text>
+  <text x="125" y="84" class="sub">hash_diff</text>
+  <text x="125" y="98" class="sub">name, phone_number</text>
+  <line x1="125" y1="110" x2="125" y2="148" class="edge"/>
+
+  <!-- link_customer_order -->
+  <rect x="325" y="150" width="200" height="70" rx="6" class="link"/>
+  <text x="425" y="175" class="title">link_customer_order</text>
+  <text x="425" y="192" class="sub">customer_order_hash_key</text>
+  <text x="425" y="206" class="sub">customer_hash_key, order_hash_key</text>
+
+  <line x1="210" y1="185" x2="323" y2="185" class="edge"/>
+
+  <!-- hub_order -->
+  <rect x="610" y="150" width="170" height="70" rx="6" class="hub"/>
+  <text x="695" y="175" class="title">hub_order</text>
+  <text x="695" y="192" class="sub">order_hash_key</text>
+  <text x="695" y="206" class="sub">order_bk</text>
+
+  <line x1="525" y1="185" x2="608" y2="185" class="edge"/>
+
+  <!-- sat_order -->
+  <rect x="610" y="30" width="170" height="70" rx="6" class="sat"/>
+  <text x="695" y="52" class="title">sat_order</text>
+  <text x="695" y="70" class="sub">order_hash_key, load_date</text>
+  <text x="695" y="84" class="sub">status</text>
+  <line x1="695" y1="100" x2="695" y2="148" class="edge"/>
+
+  <!-- sat_order_item on the link -->
+  <rect x="325" y="290" width="200" height="80" rx="6" class="sat"/>
+  <text x="425" y="312" class="title">sat_order_item</text>
+  <text x="425" y="330" class="sub">order_item_hash_key, load_date</text>
+  <text x="425" y="344" class="sub">hash_diff</text>
+  <text x="425" y="358" class="sub">quantity, price</text>
+  <line x1="425" y1="220" x2="425" y2="288" class="edge"/>
+
+  <text x="410" y="410" class="sub" font-style="italic">Hubs = keys. Links = relationships. Satellites = history &amp; description, on either.</text>
+</svg>

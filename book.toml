@@ -1,0 +1,5 @@
+[book]
+authors = ["Xccelerated"]
+language = "en"
+src = "src"
+title = "Intro to Data Vault 2.0"

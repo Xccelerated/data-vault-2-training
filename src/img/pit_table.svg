@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" font-family="Helvetica, Arial, sans-serif">
+  <style>
+    .sat { stroke: #31708f; stroke-width: 2; fill: #d9edf7; }
+    .pit { stroke: #8a6d3b; stroke-width: 2; fill: #fcf2d8; }
+    .title { font-size: 13px; font-weight: bold; fill: #222; text-anchor: middle; }
+    .row { font-size: 11px; fill: #333; }
+    .heading { font-size: 15px; font-weight: bold; fill: #222; text-anchor: middle; }
+  </style>
+
+  <text x="180" y="25" class="heading">sat_customer (raw vault)</text>
+  <rect x="20" y="45" width="320" height="130" rx="6" class="sat"/>
+  <text x="180" y="65" class="title">customer_hash_key = ABC123</text>
+  <text x="40" y="90" class="row">load_date = 2026-01-03   name = "Alice"</text>
+  <text x="40" y="112" class="row">load_date = 2026-02-14   name = "Alice K."</text>
+  <text x="40" y="134" class="row">load_date = 2026-05-01   name = "Alice King"</text>
+  <text x="40" y="156" class="row">... one row per change, ever ...</text>
+
+  <text x="600" y="25" class="heading">pit_customer (business vault)</text>
+  <rect x="440" y="45" width="320" height="130" rx="6" class="pit"/>
+  <text x="600" y="65" class="title">snapshot_date -&gt; correct load_date</text>
+  <text x="460" y="90" class="row">2026-03-01 -&gt; sat load_date 2026-02-14</text>
+  <text x="460" y="112" class="row">2026-04-01 -&gt; sat load_date 2026-02-14</text>
+  <text x="460" y="134" class="row">2026-06-01 -&gt; sat load_date 2026-05-01</text>
+  <text x="460" y="156" class="row">one row per (business key x snapshot date)</text>
+
+  <path d="M345,110 C390,110 390,110 435,110" stroke="#555" stroke-width="2" fill="none" marker-end="url(#arrow2)"/>
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="220" font-size="12" fill="#333" text-anchor="middle">"What did customer ABC123 look like on 2026-04-01?"</text>
+  <text x="390" y="240" font-size="12" fill="#333" text-anchor="middle">Raw vault: scan every satellite row, find the last one before the date (slow)</text>
+  <text x="390" y="260" font-size="12" fill="#333" text-anchor="middle">PIT table: look up (ABC123, 2026-04-01), join straight to the right row (fast)</text>
+</svg>
